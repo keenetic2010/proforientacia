@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбери свой профиль | 5–6 класс</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ========== ШАПКА + НАВИГАЦИЯ ========== -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo" onclick="showTab('home')">
+                <span class="logo-icon">🎯</span>
+                <span class="logo-text">Мой профиль</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="home" onclick="showTab('home')">Главная</button>
+                <button class="nav-btn" data-tab="interest" onclick="showTab('interest')">Тест на интересы</button>
+                <button class="nav-btn" data-tab="tasks" onclick="showTab('tasks')">Задания по профилям</button>
+                <button class="nav-btn" data-tab="results" onclick="showTab('results')">Мои результаты</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== ГЛАВНАЯ ========== -->
+        <section id="tab-home" class="tab active">
+            <div class="container">
+                <div class="hero">
+                    <div class="badge">Для учеников 5–6 классов</div>
+                    <h1>Какой профиль<br>тебе подходит?</h1>
+                    <p class="subtitle">
+                        Здесь два способа понять это:<br>
+                        1) короткий тест на интересы<br>
+                        2) задания по разным профилям (проверяют знания)
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showTab('interest')">Пройти тест на интересы</button>
+                        <button class="btn btn-secondary" onclick="showTab('tasks')">Решать задания</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">🧠</div>
+                        <h3>Тест на интересы</h3>
+                        <p>12 простых вопросов. Никаких правильных и неправильных ответов — просто выбираешь, что тебе ближе. В конце сайт скажет, какой профиль тебе больше подходит по интересам.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📝</div>
+                        <h3>Задания по профилям</h3>
+                        <p>Выбираешь любой профиль и решаешь 5 заданий. Потом видишь, насколько хорошо у тебя получается именно в этом направлении. Можно пройти несколько профилей.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📊</div>
+                        <h3>Мои результаты</h3>
+                        <p>Здесь собирается всё: результат теста на интересы + результаты заданий. Данные хранятся только в твоём браузере.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ВКЛАДКА: ТЕСТ НА ИНТЕРЕСЫ ========== -->
+        <section id="tab-interest" class="tab">
+            <div class="container">
+
+                <!-- Стартовый экран теста -->
+                <div id="interest-start" class="sub-screen active">
+                    <h1>Тест на интересы</h1>
+                    <p class="subtitle">Отвечай честно — правильных и неправильных ответов нет. Просто выбирай то, что тебе ближе.</p>
+                    <button class="btn btn-primary" onclick="startInterestQuiz()">Начать тест</button>
+                    <p class="hint">Займёт 3–4 минуты • 12 вопросов</p>
+                </div>
+
+                <!-- Сам тест -->
+                <div id="interest-quiz" class="sub-screen">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="interest-progress"></div>
+                    </div>
+                    <div class="progress-text">
+                        Вопрос <span id="interest-current">1</span> из <span id="interest-total">12</span>
+                    </div>
+                    <div class="question-card">
+                        <h2 id="interest-question">Вопрос</h2>
+                        <div class="answers" id="interest-answers"></div>
+                    </div>
+                </div>
+
+                <!-- Результат теста на интересы -->
+                <div id="interest-result" class="sub-screen">
+                    <div class="result-badge">Результат теста на интересы</div>
+                    <div class="result-main" id="interest-result-main"></div>
+                    <div class="result-others">
+                        <h3>Другие подходящие направления</h3>
+                        <div class="result-list" id="interest-result-list"></div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-primary" onclick="startInterestQuiz()">Пройти ещё раз</button>
+                        <button class="btn btn-secondary" onclick="showTab('tasks')">Перейти к заданиям</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== ВКЛАДКА: ЗАДАНИЯ ПО ПРОФИЛЯМ ========== -->
+        <section id="tab-tasks" class="tab">
+            <div class="container">
+
+                <!-- Список профилей -->
+                <div id="tasks-list" class="sub-screen active">
+                    <h1>Задания по профилям</h1>
+                    <p class="subtitle">Выбери профиль и реши 5 заданий. После этого увидишь, насколько хорошо ты справился именно с этим направлением.</p>
+                    <div class="profiles-grid" id="profiles-grid">
+                        <!-- Заполняется из JS -->
+                    </div>
+                </div>
+
+                <!-- Экран заданий одного профиля -->
+                <div id="tasks-quiz" class="sub-screen">
+                    <button class="btn-back" onclick="backToProfilesList()">← Назад к профилям</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="tasks-progress"></div>
+                    </div>
+                    <div class="progress-text">
+                        Задание <span id="tasks-current">1</span> из 5 • <span id="tasks-profile-name"></span>
+                    </div>
+                    <div class="question-card">
+                        <h2 id="tasks-question">Вопрос</h2>
+                        <div class="answers" id="tasks-answers"></div>
+                    </div>
+                </div>
+
+                <!-- Результат по одному профилю -->
+                <div id="tasks-result" class="sub-screen">
+                    <div class="result-badge">Результат заданий</div>
+                    <div class="result-main" id="tasks-result-main"></div>
+                    <div class="result-actions">
+                        <button class="btn btn-primary" onclick="backToProfilesList()">Выбрать другой профиль</button>
+                        <button class="btn btn-secondary" onclick="showTab('results')">Смотреть все результаты</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== ВКЛАДКА: МОИ РЕЗУЛЬТАТЫ ========== -->
+        <section id="tab-results" class="tab">
+            <div class="container">
+                <h1>Мои результаты</h1>
+                <p class="subtitle">Здесь собирается всё, что ты прошёл на сайте. Данные хранятся только в этом браузере и никуда не отправляются.</p>
+
+                <div class="results-block">
+                    <h2>Тест на интересы</h2>
+                    <div id="results-interest">
+                        <p class="empty">Ты ещё не проходил(а) тест на интересы.</p>
+                    </div>
+                </div>
+
+                <div class="results-block">
+                    <h2>Задания по профилям</h2>
+                    <div id="results-tasks">
+                        <p class="empty">Ты ещё не решал(а) задания.</p>
+                    </div>
+                </div>
+
+                <div class="results-block" id="combined-block" style="display:none;">
+                    <h2>Общая картина</h2>
+                    <p id="combined-text"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Сайт для выбора профиля • 5–6 класс • Данные никуда не сохраняются</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
